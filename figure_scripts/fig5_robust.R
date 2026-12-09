@@ -68,7 +68,7 @@ sa <- tribble(
   "Fine-Gray competing risk (death)",                          1.345, 1.102, 1.640, FALSE,
   "PRE1 HGI derived in non-diabetic subset",                  1.275, 1.039, 1.563, FALSE,
   "PRE2 Published (NHANES) HGI equation",                     1.362, 1.117, 1.660, FALSE,
-  "PRE3 Excluding anaemia (low-HGI arm 0.96, P = 0.73)",      1.280, 1.036, 1.582, FALSE,
+  "PRE3 Excluding anemia (low-HGI arm 0.94, P = 0.64)",       1.283, 1.038, 1.586, FALSE,
   "PRE4a Alternative follow-up rule (report wave)",            1.333, 1.092, 1.627, FALSE,
   "PRE4b Diagnosis-year refined follow-up",                    1.352, 1.108, 1.650, FALSE,
   "PRE5a Without SBP covariate",                               1.346, 1.118, 1.620, FALSE,
