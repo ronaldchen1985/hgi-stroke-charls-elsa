@@ -2,7 +2,9 @@
 
 Manuscript: *Hemoglobin glycation index and incident stroke in middle-aged and older adults:
 prospective evidence from the CHARLS and ELSA cohorts with internal and external consistency
-evaluation* (submitted to Diabetes Research and Clinical Practice).
+evaluation* (Diabetes Research and Clinical Practice, manuscript DIAB-D-26-04652; revision R1, December 2026).
+
+> **Revision R1 note:** in the revised manuscript the post hoc analyses formerly labelled S7–S9 are renamed P10–P12 (mutual SHR adjustment, interval-censoring refits, joint FPG model); script file names are unchanged. Table 1's "Diabetes" row is now labelled "Self-reported diabetes".
 
 ## 1. Data access (raw data are NOT included)
 
@@ -38,8 +40,8 @@ verified without access to the raw data. Set the path variables at the top of ea
 | 4 | `CHARLS_HGI_S04_sensitivity_S1_S6.R` | Prespecified sensitivity analyses S1–S6 (incl. multiple imputation, m = 20) | Fig. S2b, Table S8 |
 | 5 | `CHARLS_HGI_2015_internal_validation.R` | 2015 landmark internal-consistency set (independent blood batch, post-2015 window) | landmark estimates (Table 2) |
 | 6 | `CHARLS_HGI_W6_S06_figure_table_patch_20261119.R` | Table/figure numeric patches | — |
-| 7 | `CHARLS_HGI_W6_S07_HGI_SHR_mutual_20261119.R` | Mutual HGI × SHR adjustment (S7) | Table S8 |
-| 8 | `CHARLS_HGI_W6_S08_Evalue_interval_censoring_20261119.R` | E-values; interval-censoring refits (S8) | Table S8 |
+| 7 | `CHARLS_HGI_W6_S07_HGI_SHR_mutual_20261119.R` | Mutual HGI × SHR adjustment (manuscript analysis P10) | Table S8 |
+| 8 | `CHARLS_HGI_W6_S08_Evalue_interval_censoring_20261119.R` | E-values; interval-censoring refits (manuscript analysis P11) | Table S8 |
 | 9 | `CHARLS_HGI_W6_S09_revision_supplementary_20261120.R` | Post hoc analyses P-series (kidney function, early events, etc.) | Table S8 |
 | 10 | `CHARLS_HGI_W6_S10_2015_covariate_refit_nonDM_20261120.R` | Landmark refit with 2015-measured covariates; non-diabetic layer | Tables S3, S8 |
 | 11 | `CHARLS_HGI_W6_S11_2015_definition_switch_20261120.R` | Definition-switch values (S11) | Table S8 |

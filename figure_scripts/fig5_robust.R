@@ -61,7 +61,7 @@ pa <- ggplot(sg) +
         axis.ticks.x = element_line(linewidth = 0.35),
         plot.margin = margin(3, 2, 2, 2))
 
-## ---- panel b: sensitivity battery (frozen Table 4 / S7 / S8 / E-value) -------------------
+## ---- panel b: sensitivity battery (frozen Table 4 / P10 / P11 / E-value) -------------------
 sa <- tribble(
   ~lab,                                                        ~HR,   ~lo,   ~hi,   ~ref,
   "Main analysis (M3, fully adjusted)",                        1.352, 1.108, 1.650, TRUE,
@@ -73,8 +73,8 @@ sa <- tribble(
   "S4b Diagnosis-year refined follow-up",                      1.352, 1.108, 1.650, FALSE,
   "S5a Without SBP covariate",                                 1.346, 1.118, 1.620, FALSE,
   "S5b Multiple imputation (m = 20)",                          1.306, 1.089, 1.567, FALSE,
-  "S7  Mutual adjustment for stress hyperglycaemia ratio",     1.397, 1.129, 1.729, FALSE,
-  "S8  Interval-censoring model (Weibull)",                    1.352, 1.108, 1.650, FALSE)
+  "P10 Mutual adjustment for stress hyperglycemia ratio",      1.397, 1.129, 1.729, FALSE,
+  "P11 Interval-censoring model (Weibull)",                    1.352, 1.108, 1.650, FALSE)
 write.csv(sa, file.path(OUT, "Fig5b_sensitivity_source.csv"), row.names = FALSE)
 sa$y <- nrow(sa):1
 
