@@ -51,7 +51,7 @@ verified without access to the raw data. Set the path variables at the top of ea
 | 15 | `CHARLS_HGI_W6_S15_equivalence_TyG_mutual_20261121.R` | Algebraic-equivalence verification (HGI+HbA1c ≡ FPG+HbA1c); TyG mutual adjustment; AIC ladder | Table S6 |
 | 16 | `CHARLS_HGI_W6_S16_Cindex_paired_test_20261121.R` | Harrell's C-indices of the model-3 base plus each marker; paired bootstrap vs HGI (B = 2,000) | Table S7 |
 | 17 | `CHARLS_HGI_W6_S17_five_group_middle_reference_20261122.R` | Five-group model with mid-range (P25–P75) reference; high- and low-tail contrasts (manuscript analysis P13) | Table S8 |
-| 18 | `CHARLS_HGI_W6_S18_anemia_MCV_stratification_20261122.R` | Anemia etiology stratification by MCV: HGI shift, high-tail depletion, subtype-adjusted Cox, low-end carrier analysis (R4) | Table S8 |
+| 18 | `CHARLS_HGI_W6_S18_anemia_MCV_stratification_20261122.R` | Anemia etiology stratification by MCV: HGI shift, high-tail depletion, subtype-adjusted Cox, low-end carrier analysis (manuscript diagnostics R3) | Table S8 |
 
 ### 3.2 ELSA external evaluation (`R_scripts/elsa/`)
 

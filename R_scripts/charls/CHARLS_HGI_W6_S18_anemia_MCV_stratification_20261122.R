@@ -1,5 +1,5 @@
 ####################################################################################
-# R4 revision analysis (2026-11-22), mock-review driven (clinical-chemistry seat W1)
+# R3 revision analysis (2026-11-22), mock-review driven (clinical-chemistry seat W1)
 # Anemia etiology stratification by MCV in the CHARLS 2011 main set:
 #   microcytic anemia (MCV < 80 fL, iron-deficiency-like; expected to RAISE HbA1c)
 #   vs non-microcytic anemia (MCV >= 80 fL; hemolysis/blood-loss-like, LOWER HbA1c)
