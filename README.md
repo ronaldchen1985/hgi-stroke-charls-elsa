@@ -4,7 +4,7 @@ Manuscript: *Hemoglobin glycation index and incident stroke in middle-aged and o
 prospective evidence from the CHARLS and ELSA cohorts with internal and external consistency
 evaluation* (Diabetes Research and Clinical Practice, manuscript DIAB-D-26-04652; revision R1, December 2026).
 
-> **Revision R1 note:** in the revised manuscript the post hoc analyses formerly labelled S7–S9 are renamed P10–P12 (mutual SHR adjustment, interval-censoring refits, joint FPG model); script file names are unchanged. Table 1's "Diabetes" row is now labelled "Self-reported diabetes".
+> **Revision R1 note:** in the revised manuscript, analysis identifiers were harmonized to separate them from supplementary table numbers (S1–S8): prespecified sensitivity analyses S1–S6 are now PRE1–PRE6, the unified absolute cut-off analysis is PRE7, and post hoc analyses run P1–P14 (formerly S7–S9 are P10–P12, the five-group mid-range model S17 is P13, E-values are P14); revision-added diagnostics are R1–R3. Script file names are unchanged. Table 1's "Diabetes" row is now labelled "Self-reported diabetes".
 
 ## 1. Data access (raw data are NOT included)
 
@@ -50,7 +50,7 @@ verified without access to the raw data. Set the path variables at the top of ea
 | 14 | `CHARLS_HGI_W6_S14_landmark_FG_absolute_risk_Evalue_20261121.R` | Landmark Fine–Gray; absolute risk (Table S5); E-values; interaction power (MDE 1.81) | Table S5, S8 |
 | 15 | `CHARLS_HGI_W6_S15_equivalence_TyG_mutual_20261121.R` | Algebraic-equivalence verification (HGI+HbA1c ≡ FPG+HbA1c); TyG mutual adjustment; AIC ladder | Table S6 |
 | 16 | `CHARLS_HGI_W6_S16_Cindex_paired_test_20261121.R` | Harrell's C-indices of the model-3 base plus each marker; paired bootstrap vs HGI (B = 2,000) | Table S7 |
-| 17 | `CHARLS_HGI_W6_S17_five_group_middle_reference_20261122.R` | Five-group model with mid-range (P25–P75) reference; high- and low-tail contrasts (S17) | Table S8 |
+| 17 | `CHARLS_HGI_W6_S17_five_group_middle_reference_20261122.R` | Five-group model with mid-range (P25–P75) reference; high- and low-tail contrasts (manuscript analysis P13) | Table S8 |
 | 18 | `CHARLS_HGI_W6_S18_anemia_MCV_stratification_20261122.R` | Anemia etiology stratification by MCV: HGI shift, high-tail depletion, subtype-adjusted Cox, low-end carrier analysis (R4) | Table S8 |
 
 ### 3.2 ELSA external evaluation (`R_scripts/elsa/`)
