@@ -2,7 +2,9 @@
 
 Manuscript: *Hemoglobin glycation index and incident stroke in middle-aged and older adults:
 prospective evidence from the CHARLS and ELSA cohorts with internal and external consistency
-evaluation* (Diabetes Research and Clinical Practice, manuscript DIAB-D-26-04652; revision R1, December 2026).
+evaluation* (Diabetes Research and Clinical Practice, manuscript DIAB-D-26-04652; revision R2, December 2026).
+
+> **Revision R2 note (editorial methodological comments):** three scripts were added — nested likelihood-ratio model comparisons of HbA1c / FPG / HGI (alone and in combination) with C-index contrasts (Table S9); P85/P95 cut-off sensitivity analyses in all four analytic sets (Figure S3, Table S10); and a cross-cohort forest plot of model-3 and HbA1c-adjusted estimates with interaction P values and HbA1c-adjusted fixed-effect pooling (Figure S4, Table S10). Pooled HbA1c-adjusted key test: HR 1.355 (1.079–1.701); without diabetes: HR 1.502 (1.150–1.963); both I² = 0%.
 
 > **Revision R1 note:** in the revised manuscript, analysis identifiers were harmonized to separate them from supplementary table numbers (S1–S8): prespecified sensitivity analyses S1–S6 are now PRE1–PRE6, the unified absolute cut-off analysis is PRE7, and post hoc analyses run P1–P14 (formerly S7–S9 are P10–P12, the five-group mid-range model S17 is P13, E-values are P14); revision-added diagnostics are R1–R3. Script file names are unchanged. Table 1's "Diabetes" row is now labelled "Self-reported diabetes".
 
@@ -60,6 +62,7 @@ verified without access to the raw data. Set the path variables at the top of ea
 | 1 | `ELSA_S01_build_analytic_set.R` | Build ELSA Wave 2 analytic set (fasting FPG + HbA1c, stroke-free, ≥ 1 follow-up) |
 | 2 | `ELSA_S02_main_analysis.R` | Cox ladder, key test, Fine–Gray, non-diabetic layer (Table 2; Fig. 2) |
 | 3 | `ELSA_S03_pooled_baseline.R` | Pooled Waves 2/4/6 stratified sensitivity analysis (Table S1) |
+| 4 | `ELSA_parent_cutoffs_20261215.R` | Reconstruction of ELSA parent-sample HGI cut-offs (P85/P90/P95 on the n = 3,062 parent sample) so threshold sensitivity analyses remain commensurate with the frozen P90 definition (Figure S3, Table S10) |
 
 ### 3.3 Cross-cohort meta-analysis (`R_scripts/meta/`)
 
@@ -70,11 +73,18 @@ verified without access to the raw data. Set the path variables at the top of ea
   verification, VIF / condition-index diagnostics, and fragility indices (R1/R2; Table S8).
 - `CHARLS_ELSA_unified_absolute_cutoff_20261122.R`: unified absolute cut-off (HGI ≥ 0.5)
   applied across all three sets, with fixed-effect pooling (S5; Table S8).
+- `CHARLS_ELSA_editor_round2_model_comparison_thresholds_20261215.R`: revision-R2 editorial
+  analyses — nested likelihood-ratio tests and C-indices for HbA1c / FPG / HGI added alone and
+  in combination to the model-3 base (Table S9); P85/P90/P95 cut-off sensitivity in all four
+  analytic sets (Figure S3, Table S10); HbA1c-adjusted fixed-effect pooling of the two
+  independent sets, overall and without diabetes (Figure S4, Table S10).
 
 ### 3.4 Figures and tables
 
 - `figure_scripts/fig1_strobe.R` … `fig5_robust.R`: Figures 1–3 and Supplementary
   Figures S1–S2 (600-dpi TIFF).
+- `figure_scripts/figS3S4_editor_20261215.R`: Supplementary Figures S3 (cut-off sensitivity)
+  and S4 (cross-cohort forest plot) (600-dpi TIFF).
 - `table_scripts/build_tables.R`: all manuscript and supplementary tables (CSV).
 
 ## 4. Verification anchors
@@ -85,6 +95,8 @@ Every number in the manuscript was machine-checked against the frozen result fil
 - Main set: n = 8,684; 852 events; model 3 HR 1.352 (1.108–1.650); key test HR 1.337 (1.039–1.719).
 - Non-diabetic: n = 7,283; 681 events; model 3 HR 1.475 (1.147–1.896).
 - Pooled CHARLS 2011 + ELSA: HR 1.363 (1.136–1.635), I² = 0%.
+- Pooled HbA1c-adjusted key test (CHARLS 2011 + ELSA): HR 1.355 (1.079–1.701);
+  without diabetes: HR 1.502 (1.150–1.963); both I² = 0%.
 
 ## 5. Notes
 
