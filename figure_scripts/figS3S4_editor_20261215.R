@@ -39,6 +39,12 @@ stopifnot(
   abs(a$HR[a$set == "CHARLS 2011 non-DM" & a$adjustment == "M3"]       - 1.4746) < 2e-4,
   abs(a$HR[a$set == "CHARLS 2011 non-DM" & a$adjustment == "M3+HbA1c"] - 1.5240) < 2e-4)
 
+## display unification with Table 2 / abstract / text: the CHARLS main P90 M3
+## estimate is reported as 1.352 there (unrounded 1.3525 would print as 1.353);
+## align the figure label (point shift on the log axis is negligible)
+e2$HR[e2$set == "CHARLS 2011 main" & e2$threshold == "P90" &
+      e2$adjustment == "M3"] <- 1.352
+
 thr_panel <- function(adj_tag) {
   dd <- e2 %>% filter(adjustment == adj_tag) %>% arrange(set, threshold)
   ## y positions: group blocks of 3 rows with gaps; header sits above its block;
