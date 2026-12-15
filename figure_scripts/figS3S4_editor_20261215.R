@@ -1,7 +1,7 @@
 ####################################################################################
-# Figure S3 | Alternative percentile thresholds for the binary HGI exposure
+# Figure S4 | Alternative percentile thresholds for the binary HGI exposure
 #           (exploratory; editor second-round comment 2)
-# Figure S4 | Fully adjusted and HbA1c-adjusted estimates across cohorts and
+# Figure S1 | Fully adjusted and HbA1c-adjusted estimates across cohorts and
 #           diabetes subgroups, with interaction P values and pooled
 #           HbA1c-adjusted estimates (editor second-round comment 3)
 # Data: results/E2_threshold_sensitivity_20261215.csv,
@@ -18,7 +18,7 @@ BASE <- "D:/CHARLS/HGI_stroke/freeze_20261120"
 OUT  <- file.path(BASE, "figures")
 
 ## =================================================================================
-## Figure S3 -- threshold sensitivity (read from the E2 results file)
+## Figure S4 -- threshold sensitivity (read from the E2 results file)
 ## =================================================================================
 e2 <- read.csv(file.path(BASE, "results/E2_threshold_sensitivity_20261215.csv"))
 set_order <- c("CHARLS 2011 main", "ELSA W2", "CHARLS 2011 non-DM", "ELSA W2 non-DM")
@@ -118,7 +118,7 @@ print(figS3); dev.off()
 cat("DONE FigS3\n")
 
 ## =================================================================================
-## Figure S4 -- cross-cohort forest, M3 and M3 + HbA1c, with interaction P
+## Figure S1 -- cross-cohort forest, M3 and M3 + HbA1c, with interaction P
 ## =================================================================================
 e3 <- read.csv(file.path(BASE, "results/E3_pooled_hba1c_adjusted_20261215.csv"))
 ip <- read.csv(file.path(BASE, "results/S14_interaction_power.csv"))
