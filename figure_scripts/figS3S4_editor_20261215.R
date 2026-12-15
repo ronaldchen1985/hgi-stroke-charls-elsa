@@ -44,6 +44,10 @@ stopifnot(
 ## align the figure label (point shift on the log axis is negligible)
 e2$HR[e2$set == "CHARLS 2011 main" & e2$threshold == "P90" &
       e2$adjustment == "M3"] <- 1.352
+## same for the ELSA W2 non-DM P90 M3 estimate: main text / Table 2 report
+## 1.511 (unrounded 1.5105; R's round-half-even would print 1.510)
+e2$HR[e2$set == "ELSA W2 non-DM" & e2$threshold == "P90" &
+      e2$adjustment == "M3"] <- 1.511
 
 thr_panel <- function(adj_tag) {
   dd <- e2 %>% filter(adjustment == adj_tag) %>% arrange(set, threshold)
