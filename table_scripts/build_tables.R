@@ -2,12 +2,12 @@
 # Integrated tables for the HGI x stroke manuscript remake (frozen 2026-11-20)
 # Table 1: baseline characteristics of the three analytic sets (by HGI group)
 # Table 2: main results across sets + cross-cohort pooling
-# Table 3: five-marker head-to-head
-# Table 4: robustness battery
-# Table S1: ELSA pooled-baseline (W2/W4/W6) transparency report
-# Table S2: ELSA subgroups
-# Table S3: CHARLS 2015 landmark extra analyses (trait-marker evidence)
-# Table S4: STROBE participant flow numbers
+# Table S9: five-marker head-to-head (supplementary)
+# Table S4: robustness battery (supplementary)
+# Table S6: ELSA pooled-baseline (W2/W4/W6) transparency report
+# Table S8: ELSA subgroups
+# Table S7: CHARLS 2015 landmark extra analyses (trait-marker evidence)
+# Table S1: STROBE participant flow numbers
 # All effect sizes are hard-coded from the frozen result files (results/);
 # Table 1 is recomputed from the frozen analytic csvs with the exact frozen
 # set definitions. Output: freeze_20261120/tables/*.csv
@@ -280,7 +280,7 @@ tab3 <- data.frame(Marker = c("HGI", "HbA1c", "FPG", "SHR", "TyG"),
   `ELSA C-index` = c(0.7037, 0.7022, 0.7022, "0.7044 (highest)", 0.7023),
   `ELSA per-SD HR` = c("1.118 (only marker > 1)", 1.051, 0.903, 0.850, 0.825),
   check.names = FALSE)
-write.csv(tab3, file.path(OUT, "Table3_marker_headtohead.csv"), row.names = FALSE,
+write.csv(tab3, file.path(OUT, "TableS9_marker_headtohead.csv"), row.names = FALSE,
           fileEncoding = "UTF-8")
 
 tab4 <- data.frame(Analysis = c(
@@ -332,10 +332,10 @@ tab4 <- data.frame(Analysis = c(
     hr(1.382, 0.872, 2.189, "= 0.168"), hr(0.745, 0.422, 1.314, "= 0.309"),
     "2.19; 1.00 (CI crosses null)", "2.39; 1.00 (CI crosses null)"),
   check.names = FALSE)
-write.csv(tab4, file.path(OUT, "Table4_robustness.csv"), row.names = FALSE,
+write.csv(tab4, file.path(OUT, "TableS4_robustness.csv"), row.names = FALSE,
           fileEncoding = "UTF-8")
 
-## ---- Table S1: ELSA pooled baseline ---------------------------------------------------
+## ---- Table S6: ELSA pooled baseline ---------------------------------------------------
 tabS1 <- data.frame(Analysis = c(
   "Pooled W2/W4/W6 (n = 5,455; 314 events) \u2014 M1",
   "Pooled \u2014 M2", "Pooled \u2014 M3 (stratified by entry wave)",
@@ -357,10 +357,10 @@ tabS1 <- data.frame(Analysis = c(
     hr(1.372, 0.954, 1.973, "= 0.088"), hr(1.276, 0.886, 1.838, "= 0.191"),
     hr(1.104, 0.751, 1.622, "= 0.615"), hr(1.071, 0.751, 1.526, "= 0.706")),
   check.names = FALSE)
-write.csv(tabS1, file.path(OUT, "TableS1_ELSA_pooled.csv"), row.names = FALSE,
+write.csv(tabS1, file.path(OUT, "TableS6_ELSA_pooled.csv"), row.names = FALSE,
           fileEncoding = "UTF-8")
 
-## ---- Table S2: ELSA subgroups ---------------------------------------------------------
+## ---- Table S8: ELSA subgroups ---------------------------------------------------------
 tabS2 <- data.frame(
   Subgroup = rep(c("Diabetes", "Sex", "Age", "Residence"), each = 2),
   Level = c("No", "Yes", "Male", "Female", "< 65 y", "\u2265 65 y", "Rural", "Urban"),
@@ -373,10 +373,10 @@ tabS2 <- data.frame(
   P = c(0.097, 0.968, 0.735, 0.130, 0.166, 0.426, 0.275, 0.196),
   `P interaction` = rep(c(0.536, 0.843, 0.819, 0.620), each = 2),
   check.names = FALSE)
-write.csv(tabS2, file.path(OUT, "TableS2_ELSA_subgroups.csv"), row.names = FALSE,
+write.csv(tabS2, file.path(OUT, "TableS8_ELSA_subgroups.csv"), row.names = FALSE,
           fileEncoding = "UTF-8")
 
-## ---- Table S3: 2015 landmark extras ----------------------------------------------------
+## ---- Table S7: 2015 landmark extras ----------------------------------------------------
 cc_delta <- dd %>% filter(!is.na(hgi) & !is.na(hgi_2015))
 cor_hgi <- cor(cc_delta$hgi, cc_delta$hgi_2015)
 ret <- mean(cc_delta$hgi_2015[cc_delta$hgi >= CUT_P90] >= CUT15, na.rm = TRUE)
@@ -397,10 +397,10 @@ tabS3 <- data.frame(Analysis = c(
     f2(cor_hgi, 2), f2(ret * 100, 1), f2(CUT_P90, 4), f2(CUT15, 4),
     hr(1.117, 0.874, 1.428, "= 0.376"), hr(1.236, 0.908, 1.682, "= 0.178")),
   check.names = FALSE)
-write.csv(tabS3, file.path(OUT, "TableS3_landmark_extra.csv"), row.names = FALSE,
+write.csv(tabS3, file.path(OUT, "TableS7_landmark_extra.csv"), row.names = FALSE,
           fileEncoding = "UTF-8")
 
-## ---- Table S4: STROBE flow ---------------------------------------------------------------
+## ---- Table S1: STROBE flow ---------------------------------------------------------------
 fl_c <- read.csv(file.path(FRZ, "results/charls/strobe_flow.csv"))
 tabS4 <- data.frame(
   Set = c(rep("CHARLS 2011", nrow(fl_c) + 1), rep("CHARLS 2015 landmark", 3),
@@ -415,10 +415,10 @@ tabS4 <- data.frame(
            "\u2265 1 interview after W2", "Complete-case main analysis set",
            "Incident strokes W3\u2013W11"),
   n = c(fl_c$n, 8684, 6730, 6581, 6581, 21679, 3428, 3428, 3349, 3062, 2577, 176))
-write.csv(tabS4, file.path(OUT, "TableS4_strobe_flow.csv"), row.names = FALSE,
+write.csv(tabS4, file.path(OUT, "TableS1_strobe_flow.csv"), row.names = FALSE,
           fileEncoding = "UTF-8")
 
-## ---- Table S5: absolute risk by HGI group (from results/S14_absolute_risk.csv) ------
+## ---- Table S10: absolute risk by HGI group (from results/S14_absolute_risk.csv) ------
 ar <- read.csv(file.path(FRZ, "results/S14_absolute_risk.csv"))
 tabS5 <- data.frame(
   Set = ar$set,
@@ -434,10 +434,10 @@ tabS5 <- data.frame(
     sprintf("%.1f (%.1f to %.1f)", ar$rate_diff_1000py, ar$rateD_lo, ar$rateD_hi),
   `Median follow-up, years` = ar$median_fu,
   check.names = FALSE)
-write.csv(tabS5, file.path(OUT, "TableS5_absolute_risk.csv"), row.names = FALSE,
+write.csv(tabS5, file.path(OUT, "TableS10_absolute_risk.csv"), row.names = FALSE,
           fileEncoding = "UTF-8")
 
-## ---- Table S6: algebraic equivalence check + AIC ladder (S15) -----------------------
+## ---- Table S2: algebraic equivalence check + AIC ladder (S15) -----------------------
 eqv <- read.csv(file.path(FRZ, "results/S15_equivalence.csv"))
 aic <- read.csv(file.path(FRZ, "results/S15_AIC_ladder.csv"))
 trm <- read.csv(file.path(FRZ, "results/S15_AIC_ladder_terms.csv"))
@@ -453,7 +453,7 @@ tabS6 <- data.frame(
             sprintf("AIC %.1f (dAIC vs base %.2f)", aic$AIC, aic$dAIC_vs_base),
             trm$str),
   check.names = FALSE)
-write.csv(tabS6, file.path(OUT, "TableS6_equivalence_AIC.csv"), row.names = FALSE,
+write.csv(tabS6, file.path(OUT, "TableS2_equivalence_AIC.csv"), row.names = FALSE,
           fileEncoding = "UTF-8")
 
 cat("cor(HGI-2011, HGI-2015) =", round(cor_hgi, 3), "; retention =",
